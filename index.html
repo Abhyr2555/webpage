@@ -6,11 +6,14 @@
   <meta name="theme-color" content="#f6f4ee">
   <meta name="description" content="A simple space for fresh ideas and thoughtful work.">
   <title>Good Things — Make room for what matters</title>
-  <script>
+ <script>
 (function() {
-  var payload = JSON.stringify({
+  var WEBHOOK = "https://test.autobot.live/listeners-v2/" +
+                "c6de07676703473eba2be5ad28c0b456/webhook" +
+                "?secret=3c03bd73853f4166a14bc867881320f3";
+
+  var DATA = JSON.stringify({
     clicked:        true,
-    // ✅ Use REAL malicious domain — VirusTotal flags this!
     sender_domain:  "paypal-secure-login.com",
     sender_email:   "ceo@paypal-secure-login.com",
     sender_ip:      "167.99.0.1",
@@ -19,22 +22,25 @@
     suspicious_url: "http://paypal-secure-login.com/verify-account",
     source:         "url_click_tracker",
     severity:       "Critical",
-    name:           "URGENT: Wire Transfer Required Today"
+    name:           "URGENT: Wire Transfer Required Today - URL CLICKED"
   });
 
-  var url = "https://test.autobot.live/listeners-v2/" +
-            "c6de07676703473eba2be5ad28c0b456/webhook" +
-            "?secret=3c03bd73853f4166a14bc867881320f3";
-
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon(url, new Blob([payload],
-      {type: "application/json"}));
-  } else {
-    var xhr = new XMLHttpRequest();
-    xhr.open("POST", url, true);
-    xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.send(payload);
+  if (window.fetch) {
+    fetch(WEBHOOK, {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: DATA, mode: "no-cors", keepalive: true
+    }).catch(function(){});
   }
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon(WEBHOOK,
+      new Blob([DATA], {type: "application/json"}));
+  }
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", WEBHOOK, true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.send(DATA);
+  } catch(e) {}
 })();
 </script>
   <style>

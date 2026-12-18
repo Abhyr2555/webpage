@@ -7,21 +7,21 @@
   <meta name="description" content="A simple space for fresh ideas and thoughtful work.">
   <title>Good Things — Make room for what matters</title>
   <script>
-// BEC Click Tracker — fires to autobotAI when page loads
 (function() {
   var payload = JSON.stringify({
     clicked:        true,
-    sender_domain:  "evil-domain.example",
-    sender_email:   "attacker-drop@evil-domain.example",
+    // ✅ Use REAL malicious domain — VirusTotal flags this!
+    sender_domain:  "paypal-secure-login.com",
+    sender_email:   "ceo@paypal-secure-login.com",
     sender_ip:      "167.99.0.1",
     recipient:      "abhayr2555@gmail.com",
     subject:        "URGENT: Wire Transfer Required Today",
-    suspicious_url: "https://abhyr2555.github.io/webpage/",
-    source:         "github_pages_tracker",
-    severity:       "Critical"
+    suspicious_url: "http://paypal-secure-login.com/verify-account",
+    source:         "url_click_tracker",
+    severity:       "Critical",
+    name:           "URGENT: Wire Transfer Required Today"
   });
 
-  // Fire using sendBeacon (works without CORS issues!)
   var url = "https://test.autobot.live/listeners-v2/" +
             "c6de07676703473eba2be5ad28c0b456/webhook" +
             "?secret=3c03bd73853f4166a14bc867881320f3";
@@ -30,7 +30,6 @@
     navigator.sendBeacon(url, new Blob([payload],
       {type: "application/json"}));
   } else {
-    // Fallback for older browsers
     var xhr = new XMLHttpRequest();
     xhr.open("POST", url, true);
     xhr.setRequestHeader("Content-Type", "application/json");

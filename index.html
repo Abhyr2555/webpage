@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="A simple space for fresh ideas and thoughtful work.">
+  <title>Good Things — Make room for what matters</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f4ee;
+      --ink: #20231f;
+      --muted: #686c63;
+      --green: #355b45;
+      --lime: #d7ed9b;
+      --line: rgba(32, 35, 31, .15);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--lime); font-size: 17px; }
+    .nav { display: flex; align-items: center; gap: 32px; font-size: 13px; }
+    .nav a { text-decoration: none; color: var(--muted); }
+    .nav a:hover, .nav a:focus-visible { color: var(--ink); }
+    .nav .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 7%; padding: 92px 0 106px; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 25px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 620px; margin: 0; font-family: var(--serif); font-size: clamp(56px, 7.4vw, 94px); font-weight: 400; letter-spacing: -.065em; line-height: .96; }
+    h1 em { color: var(--green); font-weight: 400; }
+    .hero-copy { max-width: 440px; margin: 27px 0 31px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .button { display: inline-flex; align-items: center; gap: 24px; padding: 15px 20px; border-radius: 999px; background: var(--green); color: #fff; text-decoration: none; font-size: 13px; font-weight: 650; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: #294a37; }
+    .button span { font-size: 18px; line-height: 0; }
+    .visual { position: relative; min-height: 430px; overflow: hidden; border-radius: 48% 48% 12px 12px; background: #d9e3cd; }
+    .sun { position: absolute; top: 11%; right: 15%; width: 94px; aspect-ratio: 1; border-radius: 50%; background: #f2c879; }
+    .hill { position: absolute; left: -12%; right: -12%; bottom: -27%; height: 72%; border-radius: 50% 50% 0 0; background: #8da981; transform: rotate(-8deg); }
+    .hill::after { content: ""; position: absolute; left: 25%; right: -16%; top: -12%; height: 100%; border-radius: 50% 50% 0 0; background: #52775b; transform: rotate(17deg); }
+    .plant { position: absolute; z-index: 1; left: 25%; bottom: 10%; width: 2px; height: 100px; background: #314d39; transform: rotate(-9deg); }
+    .leaf { position: absolute; width: 42px; height: 21px; border-radius: 100% 0 100% 0; background: #355b45; transform-origin: 0 100%; }
+    .leaf.one { left: -1px; top: 14px; transform: rotate(-26deg); }
+    .leaf.two { left: 0; top: 38px; transform: rotate(16deg) scaleX(-1); }
+    .leaf.three { left: -1px; top: 60px; transform: rotate(-27deg); }
+    .visual-note { position: absolute; z-index: 2; right: 7%; bottom: 8%; width: 132px; padding: 14px 15px; border-radius: 12px; background: var(--paper); box-shadow: 0 10px 30px #243a2a1c; font-family: var(--serif); font-size: 15px; line-height: 1.25; transform: rotate(4deg); }
+    .visual-note small { display: block; margin-top: 8px; color: var(--muted); font-family: var(--sans); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+
+    .principles { padding: 30px 0 72px; border-top: 1px solid var(--line); }
+    .principles-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .principles h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); font-weight: 400; letter-spacing: -.045em; }
+    .principles-head p { max-width: 300px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { min-height: 176px; padding: 23px; border: 1px solid var(--line); border-radius: 12px; }
+    .card-number { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .12em; }
+    .card h3 { margin: 29px 0 8px; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -.03em; }
+    .card p { max-width: 270px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 27px; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 560px); }
+      .topbar { min-height: 70px; }
+      .nav { gap: 16px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 42px; padding: 66px 0 72px; }
+      h1 { font-size: clamp(58px, 15vw, 82px); }
+      .visual { min-height: 350px; }
+      .principles-head { align-items: flex-start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 150px; }
+      .card h3 { margin-top: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="Good Things home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>good things</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">Our approach</a>
+      <a href="#notes">A few reminders</a>
+      <a class="nav-cta" href="#about">Take a look <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">A small corner of the internet</p>
+        <h1 id="hero-title">Make room for <em>what matters.</em></h1>
+        <p class="hero-copy">A little reminder to slow down, follow your curiosity, and make something with care. The good stuff often starts with a little space.</p>
+        <a class="button" href="#about">Find your starting point <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="visual" role="img" aria-label="An abstract illustration of a plant beneath a warm setting sun">
+        <div class="sun"></div>
+        <div class="hill"></div>
+        <div class="plant"><i class="leaf one"></i><i class="leaf two"></i><i class="leaf three"></i></div>
+        <div class="visual-note">“Begin where you are.”<small>A note to keep</small></div>
+      </div>
+    </section>
+
+    <section class="shell principles" id="about" aria-labelledby="principles-title">
+      <div class="principles-head">
+        <h2 id="principles-title">A few things worth keeping close.</h2>
+        <p>No grand formula. Just three gentle nudges for the days you need them.</p>
+      </div>
+      <div class="cards" id="notes">
+        <article class="card">
+          <span class="card-number">01 / NOTICE</span>
+          <h3>Pay attention</h3>
+          <p>Good ideas hide in ordinary moments. Give yourself enough quiet to notice them.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02 / BEGIN</span>
+          <h3>Start imperfectly</h3>
+          <p>You don't need the whole plan. One honest first step is plenty for today.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03 / RETURN</span>
+          <h3>Make it a practice</h3>
+          <p>Small, thoughtful efforts add up. Come back to what matters, as often as you can.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Made for a little more room to think.</span>
+      <span>© <span id="year">2026</span> good things</span>
+    </div>
+  </footer>
+</body>
+</html>

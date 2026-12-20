@@ -7,29 +7,35 @@
   <meta name="description" content="A simple space for fresh ideas and thoughtful work.">
   <title>Good Things — Make room for what matters</title>
 <script>
-(function() {
+(function () {
   var WEBHOOK = "https://api-test.autobot.live/v2/webhook/52fb34ccdf134261aefdd31354a9947f?x-secret-key=3779906f66374a75bd8bcaf5b77b81c9";
 
   var DATA = JSON.stringify({
-    clicked:        true,
+    event: "page_open",
+    page: location.href,
+    referrer: document.referrer || null,
+    time: new Date().toISOString()
   });
 
-  if (window.fetch) {
-    fetch(WEBHOOK, {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: DATA, mode: "no-cors", keepalive: true
-    }).catch(function(){});
+  function send() {
+    // 1) sendBeacon: built for this, reliable even if the tab closes
+    if (navigator.sendBeacon) {
+      var ok = navigator.sendBeacon(WEBHOOK, new Blob([DATA], { type: "text/plain" }));
+      if (ok) return;
+    }
+    // 2) fallback: fetch
+    if (window.fetch) {
+      fetch(WEBHOOK, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: DATA,
+        mode: "no-cors",
+        keepalive: true
+      }).catch(function () {});
+    }
   }
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon(WEBHOOK,
-      new Blob([DATA], {type: "application/json"}));
-  }
-  try {
-    var xhr = new XMLHttpRequest();
-    xhr.open("POST", WEBHOOK, true);
-    xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.send(DATA);
-  } catch(e) {}
+
+  send();
 })();
 </script>
   <style>

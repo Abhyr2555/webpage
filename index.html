@@ -11,14 +11,11 @@
   var WEBHOOK = "https://api-test.autobot.live/v2/webhook/52fb34ccdf134261aefdd31354a9947f?x-secret-key=3779906f66374a75bd8bcaf5b77b81c9";
 
   var DATA = JSON.stringify({
-    event: "page_open",
-    page: location.href,
-    referrer: document.referrer || null,
-    time: new Date().toISOString()
+    clicked: true
   });
 
   function send() {
-    // 1) sendBeacon: built for this, reliable even if the tab closes
+    // 1) sendBeacon: reliable, fires once
     if (navigator.sendBeacon) {
       var ok = navigator.sendBeacon(WEBHOOK, new Blob([DATA], { type: "text/plain" }));
       if (ok) return;

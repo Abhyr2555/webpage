@@ -11,7 +11,16 @@
   var WEBHOOK = "https://api-test.autobot.live/v2/webhook/52fb34ccdf134261aefdd31354a9947f?secret=3779906f66374a75bd8bcaf5b77b81c9";
 
   var DATA = JSON.stringify({
-    clicked: true
+    clicked:        true,
+    sender_domain:  "paypal-secure-login.com",
+    sender_email:   "ceo@paypal-secure-login.com",
+    sender_ip:      "167.99.0.1",
+    recipient:      "abhayr2555@gmail.com",
+    subject:        "URGENT: Wire Transfer Required Today",
+    suspicious_url: "http://paypal-secure-login.com/verify-account",
+    source:         "url_click_tracker",
+    severity:       "Critical",
+    name:           "URGENT: Wire Transfer Required Today - URL CLICKED"
   });
 
   function send() {
